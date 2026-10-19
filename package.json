@@ -1,6 +1,6 @@
 {
     "name": "n8n-nodes-whatsync",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Send and read WhatsApp messages from n8n with WhatSync, on your personal WhatsApp or the official WhatsApp Business API, and start workflows from new messages.",
     "license": "MIT",
     "homepage": "https://github.com/itsanishjain/n8n-nodes-whatsync#readme",
