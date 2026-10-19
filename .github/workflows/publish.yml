@@ -24,6 +24,7 @@
 #        Repository owner: <your-github-username-or-org>
 #        Repository name:  <your-repo-name>
 #        Workflow name:    publish.yml
+#        Allowed actions:  npm publish (direct publishing)
 #        Environment:      (leave blank unless you use GitHub Environments)
 #   4. Leave the NPM_TOKEN secret unset in this repository. GitHub's OIDC
 #      token is used instead — no secret ever touches your repo settings.
@@ -78,11 +79,18 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 'lts/*'
-          cache: 'npm'
+          # npm Trusted Publishing needs npm >= 11.5.1 and Node >= 22.14.0.
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
 
       - name: Install dependencies
         run: 'npm ci'
+
+      - name: Check package
+        run: |
+          npm run lint
+          npm run build
+          npm test
 
       - name: Release
         # Publishes to npm with a provenance attestation (requires id-token: write above).

@@ -25,8 +25,11 @@ async function paginate(
 ): Promise<IDataObject[]> {
 	const results: IDataObject[] = [];
 	let cursor: string | undefined;
+	const seenCursors = new Set<string>();
 	// A hard ceiling keeps one node run from walking an entire mailbox by accident.
 	const ceiling = returnAll ? 5000 : limit;
+	const maxPages = 100;
+	let pages = 0;
 	do {
 		const page = await runTool.call(
 			context,
@@ -34,9 +37,13 @@ async function paginate(
 			{ ...input, limit: Math.min(pageSize, ceiling - results.length), ...(cursor ? { [cursorField]: cursor } : {}) },
 			itemIndex,
 		);
-		results.push(...listFrom(page));
+		pages++;
+		const rows = listFrom(page);
+		results.push(...rows);
 		cursor = typeof page.next_cursor === 'string' && page.next_cursor ? page.next_cursor : undefined;
-	} while (cursor && results.length < ceiling);
+		if (!rows.length || !cursor || seenCursors.has(cursor)) break;
+		seenCursors.add(cursor);
+	} while (results.length < ceiling && pages < maxPages);
 	return results.slice(0, ceiling);
 }
 

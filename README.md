@@ -9,13 +9,14 @@ WhatSync connects your personal WhatsApp (linked like WhatsApp Web) or a number 
 - [Operations](#operations)
 - [Trigger](#trigger)
 - [Example: reply to new messages](#example-reply-to-new-messages)
+- [Templates](#templates)
 - [Limits](#limits)
 - [Compatibility](#compatibility)
 - [Resources](#resources)
 
 ## Installation
 
-In n8n, open **Settings > Community Nodes**, choose **Install**, and enter `n8n-nodes-whatsync`. See the [community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) for details and for self-hosted setups.
+On self-hosted n8n, open **Settings > Community Nodes**, choose **Install**, and enter `n8n-nodes-whatsync`. n8n Cloud installation requires n8n to verify the package first. See the [community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) for details.
 
 ## Credentials
 
@@ -107,6 +108,12 @@ Your reply creates a Message Sent event, not Message Received, so it does not st
 
 The same workflow is in [examples/reply-to-new-messages.json](examples/reply-to-new-messages.json). Import it in n8n with **Import from File**, then pick your WhatSync credential in both nodes.
 
+## Templates
+
+[Reply "Received" in a WhatsApp group and email your team](examples/group-received-and-email-team.json). Import the workflow, choose one group, and connect your WhatSync and Gmail credentials.
+
+The filter ignores messages from the linked WhatsApp account, empty messages, and messages that say only "Received". Messages from other team members still qualify. It acknowledges every other text message; add your own conditions if only some messages are requests.
+
 ## Limits
 
 - **Personal WhatsApp**: up to 50 messages a day per number through the API, and 5 a minute. This protects the number from a WhatsApp ban. Messages, files, reactions, polls and group messages all count. The count resets at 00:00 UTC.
@@ -118,6 +125,8 @@ See [errors and limits](https://whatsync.app/docs/api/errors-and-limits).
 ## Compatibility
 
 Built with the n8n node CLI for n8n 1.x and later. No runtime dependencies.
+
+List operations return at most 5,000 items and make at most 100 API page requests per input. They also stop on an empty page or repeated cursor.
 
 ## Resources
 
