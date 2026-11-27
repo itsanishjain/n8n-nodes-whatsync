@@ -55,6 +55,8 @@ Every send uses an **idempotency key**: WhatSync performs an action once per key
 
 A free-text message on the Business API only works within 24 hours of the person's last message to you. Outside that window, send a template.
 
+For workflows that run with nobody watching, call the [safe send sub-workflow](examples/safe-send.json) instead of sending directly. It retries a timeout with the same key, waits out rate limits, checks delivery on the Business API, and reports `sent`, `delivered`, `not_sent`, `undelivered` or `unknown` so you can alert a person. See [Safe send](https://whatsync.app/docs/guides/safe-send).
+
 ## Trigger
 
 The **WhatSync Trigger** starts a workflow on:
@@ -114,13 +116,25 @@ The same workflow is in [examples/reply-to-new-messages.json](examples/reply-to-
 
 The filter ignores messages from the linked WhatsApp account, empty messages, and messages that say only "Received". Messages from other team members still qualify. It acknowledges every other text message; add your own conditions if only some messages are requests.
 
+WhatSync does not send the same text to the same group twice within an hour, so a bare "Received" posts once an hour. The group message alert below quotes each message in its reply, so every one is acknowledged.
+
+More workflows, each run end to end before it was published. Import **safe send** first and publish it, then pick it in the workflow that sends:
+
+| Workflow | What it does |
+| --- | --- |
+| [Safe send](examples/safe-send.json) | Sub-workflow: sends one message exactly once and reports what happened. [Guide](https://whatsync.app/docs/guides/safe-send) |
+| [Answer bookings with AI](examples/ai-booking-replies.json) | A customer asks for a table or a slot. AI reads the message, n8n checks your booking system, books and replies. [Guide](https://whatsync.app/docs/guides/ai-booking-replies) |
+| [Group message alert](examples/group-message-alert.json) | Posts each group message to Slack or email and answers "Received" with a quote. [Guide](https://whatsync.app/docs/guides/group-message-alert) |
+
+These start from the **WhatSync Trigger** and use HTTP Request nodes for the rest, so they also need a **Header Auth** credential named `WhatSync API key` (Name `Authorization`, Value `Bearer wsk_live_...`). Versions that use only built-in nodes, and more workflows (reminders, daily digest, human approval, Google Sheets log, disconnect alert), are at [whatsync.app/docs/guides](https://whatsync.app/docs/guides).
+
 ## Limits
 
-- **Personal WhatsApp**: up to 50 messages a day per number through the API, and 5 a minute. This protects the number from a WhatsApp ban. Messages, files, reactions, polls and group messages all count. The count resets at 00:00 UTC.
+- **Personal WhatsApp**: up to 200 messages a day per number through the API on Max (300 on Business), and 5 a minute. The same text to the same person or group is sent once an hour. This protects the number from a WhatsApp ban. Messages, files, reactions, polls and group messages all count. The count resets at 00:00 UTC.
 - **WhatsApp Business API**: no WhatSync daily limit. Meta's own messaging limits and template rules apply.
 - 600 read requests and 120 write requests a minute per key.
 
-See [errors and limits](https://whatsync.app/docs/api/errors-and-limits).
+See [errors and limits](https://whatsync.app/docs/api/errors-and-limits) and [Running WhatsApp unattended](https://whatsync.app/docs/guides/running-unattended).
 
 ## Compatibility
 
