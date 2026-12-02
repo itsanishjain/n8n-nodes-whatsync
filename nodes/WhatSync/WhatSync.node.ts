@@ -11,6 +11,7 @@ import { NodeApiError, NodeConnectionTypes, NodeOperationError } from 'n8n-workf
 
 import { defaultIdempotencyKey, listFrom, runTool, whatSyncApiRequest } from './GenericFunctions';
 import { nodeProperties } from './WhatSyncDescription';
+import { formatOutput } from './OutputFunctions';
 
 /** Pages through a WhatSync list tool until the limit or the last page. */
 async function paginate(
@@ -187,7 +188,12 @@ export class WhatSync implements INodeType {
 				}
 
 				const rows = Array.isArray(result) ? result : [result];
-				for (const row of rows) returnData.push({ json: row, pairedItem: { item: i } });
+				const asTool = typeof this.isToolExecution === 'function' && this.isToolExecution();
+				const output = asTool
+					? this.getNodeParameter('output', i, 'raw') as string
+					: this.getNodeParameter('simplify', i, false) ? 'simplified' : 'raw';
+				const fields = output === 'selected' ? this.getNodeParameter('outputFields', i, []) as string[] : [];
+				for (const row of rows) returnData.push({ json: formatOutput(row, output, fields), pairedItem: { item: i } });
 			} catch (error) {
 				if (this.continueOnFail()) {
 					returnData.push({ json: { error: (error as Error).message }, pairedItem: { item: i } });

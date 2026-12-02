@@ -76,6 +76,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Match version tag to package
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          node -e 'const version = require("./package.json").version; if (process.env.RELEASE_TAG !== version) throw new Error("Release tag must equal package version " + version);'
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:

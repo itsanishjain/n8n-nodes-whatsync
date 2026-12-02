@@ -1,6 +1,6 @@
 {
     "name": "n8n-nodes-whatsync",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "Send and read WhatsApp messages from n8n with WhatSync, on your personal WhatsApp or the official WhatsApp Business API, and start workflows from new messages.",
     "license": "MIT",
     "homepage": "https://github.com/itsanishjain/n8n-nodes-whatsync#readme",
@@ -14,7 +14,7 @@
     ],
     "author": {
         "name": "Anish Jain",
-        "email": "hello@appstronauts.shop"
+        "email": "hello@whatsync.app"
     },
     "repository": {
         "type": "git",
@@ -32,7 +32,12 @@
     },
     "files": [
         "dist",
-        "examples",
+        "examples/ai-booking-replies.json",
+        "examples/group-message-alert.json",
+        "examples/group-received-and-email-team.json",
+        "examples/group-received-and-email-team.md",
+        "examples/reply-to-new-messages.json",
+        "examples/safe-send.json",
         "!dist/tsconfig.tsbuildinfo",
         "!dist/**/*.map"
     ],

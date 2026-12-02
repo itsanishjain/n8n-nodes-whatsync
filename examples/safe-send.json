@@ -208,12 +208,6 @@
         0
       ],
       "id": "9a627add-8707-4079-aeab-00c18d3a3614",
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "WHATSYNC_API_KEY",
-          "name": "WhatSync API key"
-        }
-      },
       "onError": "continueRegularOutput",
       "notes": "POST /api/v1/tools/send_message with the Idempotency-Key header. A timeout or network error does not stop the workflow: the next node decides."
     },
@@ -275,8 +269,7 @@
         700,
         -220
       ],
-      "id": "d6fb9cae-1f77-4588-ae08-bf28b9d78f57",
-      "webhookId": "a7f0c1d2-safe-send-retry"
+      "id": "d6fb9cae-1f77-4588-ae08-bf28b9d78f57"
     },
     {
       "parameters": {
@@ -323,8 +316,7 @@
         1140,
         0
       ],
-      "id": "75248b87-4531-4a79-aba5-f1f3fd772944",
-      "webhookId": "a7f0c1d2-safe-send-check"
+      "id": "75248b87-4531-4a79-aba5-f1f3fd772944"
     },
     {
       "parameters": {
@@ -353,12 +345,6 @@
         0
       ],
       "id": "1ab4b29e-2b0d-4b5d-a1df-dfb599887215",
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "WHATSYNC_API_KEY",
-          "name": "WhatSync API key"
-        }
-      },
       "onError": "continueRegularOutput"
     },
     {
@@ -607,9 +593,5 @@
   "active": false,
   "settings": {
     "executionOrder": "v1"
-  },
-  "pinData": {},
-  "meta": {
-    "templateCredsSetupCompleted": false
   }
 }

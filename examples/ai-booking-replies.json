@@ -17,14 +17,7 @@
         220,
         0
       ],
-      "id": "c178c114-f440-4873-afc6-5686453a4fdc",
-      "webhookId": "cac21f3d-dba7-426d-a412-aed98e9c8ce6",
-      "credentials": {
-        "whatSyncApi": {
-          "id": "WHATSYNC_NODE_CREDENTIAL",
-          "name": "WhatSync API"
-        }
-      }
+      "id": "c178c114-f440-4873-afc6-5686453a4fdc"
     },
     {
       "parameters": {
@@ -270,12 +263,6 @@
         0
       ],
       "id": "b9985638-f933-4d80-a6ab-095517bdb7a6",
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "WHATSYNC_API_KEY",
-          "name": "WhatSync API key"
-        }
-      },
       "onError": "continueRegularOutput",
       "notes": "The last messages of this chat, so a customer can answer \"8pm\" to \"what time?\" and still be understood."
     },
@@ -319,12 +306,6 @@
         0
       ],
       "id": "26bc3988-5991-448a-ad9c-df9617fdd6c9",
-      "credentials": {
-        "openAiApi": {
-          "id": "OPENAI_CREDENTIAL",
-          "name": "OpenAI account"
-        }
-      },
       "onError": "continueRegularOutput",
       "notes": "The only AI step. It returns a small form (intent, date, time, people). If it fails, a person is told."
     },
@@ -972,9 +953,5 @@
   "active": false,
   "settings": {
     "executionOrder": "v1"
-  },
-  "pinData": {},
-  "meta": {
-    "templateCredsSetupCompleted": false
   }
 }

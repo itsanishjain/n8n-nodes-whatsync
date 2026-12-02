@@ -17,14 +17,7 @@
         220,
         0
       ],
-      "id": "9e0b1f9a-09a9-4ba4-a9b8-11d12bfdfc9c",
-      "webhookId": "98653524-bb81-4a38-acc0-142e31c2e7bf",
-      "credentials": {
-        "whatSyncApi": {
-          "id": "WHATSYNC_NODE_CREDENTIAL",
-          "name": "WhatSync API"
-        }
-      }
+      "id": "9e0b1f9a-09a9-4ba4-a9b8-11d12bfdfc9c"
     },
     {
       "parameters": {
@@ -437,9 +430,5 @@
   "active": false,
   "settings": {
     "executionOrder": "v1"
-  },
-  "pinData": {},
-  "meta": {
-    "templateCredsSetupCompleted": false
   }
 }

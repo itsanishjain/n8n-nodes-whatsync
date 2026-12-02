@@ -49,6 +49,18 @@ The credential test calls `GET /api/v1/me` and shows an error if the key is wron
 
 The node can also be used as a tool by n8n's AI Agent.
 
+### Choosing output fields
+
+Existing workflows keep returning the full response by default. In a regular workflow, turn on **Simplify** to return at most 10 useful top-level fields per item. This changes the output only; it makes no extra API requests.
+
+When used by an AI Agent, choose **Output**:
+
+- **Raw** returns every field and is the default.
+- **Simplified** returns at most 10 useful top-level fields per item.
+- **Selected Fields** returns the fields chosen in **Fields to Include**, plus any item identifiers (`id`, `intent_id`, `message_id`, `conversation_id`, or `jid`). Unavailable fields are omitted. Use an expression returning an array, such as `{{ ['text', 'custom_field'] }}`, for other top-level field names. Leave the field list empty to return only identifiers.
+
+Use Raw if a later node needs fields outside the simplified response. Nested objects remain nested in every mode.
+
 ### Sending safely
 
 Every send uses an **idempotency key**: WhatSync performs an action once per key, even if n8n repeats the request. By default the node uses one key per execution and item. When a send follows the WhatSync Trigger, set **Options > Idempotency Key** to the event ID (`{{ $json.id }}`) so a repeated event never sends twice.
@@ -148,7 +160,7 @@ List operations return at most 5,000 items and make at most 100 API page request
 - [Tool reference](https://whatsync.app/docs/api/tools)
 - [Webhooks](https://whatsync.app/docs/webhooks)
 - [n8n community nodes](https://docs.n8n.io/integrations/#community-nodes)
-- Support: hello@appstronauts.shop
+- Support: hello@whatsync.app
 
 ## License
 
