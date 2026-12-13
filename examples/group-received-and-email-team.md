@@ -14,7 +14,7 @@ Messages from the linked WhatsApp account, empty messages, and messages that say
 
 1. Link your personal WhatsApp in [WhatSync](https://whatsync.app) and turn on group saving for the group under **Dashboard > What's saved**.
 2. Create a WhatSync API key with **Read**, **Send**, **Manage groups**, and **Manage webhooks**, and add it as a **WhatSync API** credential.
-3. Use **WhatSync > Group > Get Many** to find your group's ID. Enter it in **WhatSync Trigger > Filters > Group ID** before activating. An empty Group ID matches all saved groups.
+3. Use **WhatSync > Group > Get Many** to find your group's ID. Enter it in **WhatSync Trigger > Filters > Group ID** before activating. This template blocks email and replies unless one specific Group ID matches. Filters run after n8n receives events. Only allow chats you want delivered to n8n under **What’s saved**.
 4. Connect Gmail in **Email the team** and replace the example addresses with your team's addresses.
 5. Activate the workflow. Test with a message from someone other than the linked WhatsApp account.
 

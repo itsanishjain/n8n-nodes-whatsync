@@ -8,7 +8,7 @@
       },
       "name": "WhatSync Trigger",
       "type": "n8n-nodes-whatsync.whatSyncTrigger",
-      "typeVersion": 1,
+      "typeVersion": 1.1,
       "position": [0, 0],
       "id": "0f7c1d2e-1111-4a5b-9c3d-000000000001"
     },

@@ -26,12 +26,12 @@ function execution(parameters = {}, response = {}, asTool = false, count = 1) {
 		getExecutionId: () => 'offline-release-test',
 		getNode: () => ({ id: 'offline-node', name: 'WhatSync', type: 'n8n-nodes-whatsync.whatSync', typeVersion: 1, position: [0, 0] }),
 		getNodeParameter: (name, _index, fallback) => ({ resource: 'account', operation: 'get', ...parameters })[name] ?? fallback,
-		getCredentials: async () => ({ baseUrl: 'https://example.test' }),
+		getCredentials: async () => ({ baseUrl: 'https://whatsync.app' }),
 		isToolExecution: () => asTool,
 		continueOnFail: () => false,
 		helpers: {
 			httpRequestWithAuthentication: async (_credential, request) => {
-				assert.ok(request.url.startsWith('https://example.test/'));
+				assert.ok(request.url.startsWith('https://whatsync.app/'));
 				requests.push(request);
 				return { statusCode: 200, body: response };
 			},
@@ -97,11 +97,13 @@ test('trigger accepts a signed event once and rejects altered or stale signature
 	const secret = `whsec_${key.toString('base64')}`;
 	const body = { id: 'offline-event', type: 'message.received', data: { message: { chat_type: 'direct', text: 'offline sample' } } };
 	const rawBody = Buffer.from(JSON.stringify(body));
-	const state = { webhookSecret: secret };
+	const state = { webhookId: 'test-id', webhookSecret: secret };
 	let timestamp = String(Math.floor(Date.now() / 1000));
 	let signedBody = rawBody;
 	let rejection;
 	const context = {
+		getNode: () => ({ id: 'trigger', name: 'Trigger', type: 'n8n-nodes-whatsync.whatSyncTrigger', typeVersion: 1.1, position: [0, 0] }),
+		getCredentials: async () => ({ apiKey: 'offline-only' }),
 		getWorkflowStaticData: () => state,
 		getRequestObject: () => ({ rawBody }),
 		getResponseObject: () => ({ status(code) { rejection = code; return this; }, json() {} }),

@@ -7,12 +7,13 @@
           "message.received"
         ],
         "filters": {
-          "chatType": "group"
+          "chatType": "group",
+          "groupId": ""
         }
       },
       "name": "WhatsApp event",
       "type": "n8n-nodes-whatsync.whatSyncTrigger",
-      "typeVersion": 1,
+      "typeVersion": 1.1,
       "position": [
         220,
         0
@@ -24,21 +25,9 @@
         "assignments": {
           "assignments": [
             {
-              "id": "fd6d7546-de46-4a4c-a30f-03b89e5ef555",
-              "name": "whatsyncUrl",
-              "value": "https://whatsync.app",
-              "type": "string"
-            },
-            {
               "id": "06e34b19-3946-43cf-a332-851557025a81",
               "name": "alertUrl",
               "value": "https://hooks.slack.com/services/REPLACE/WITH/YOURS",
-              "type": "string"
-            },
-            {
-              "id": "6b5945b0-1a63-49f5-aee5-b8ad5dea9d35",
-              "name": "groupId",
-              "value": "",
               "type": "string"
             },
             {
@@ -60,7 +49,7 @@
         0
       ],
       "id": "d7e2d317-cdf1-450d-a077-6e563832447e",
-      "notes": "groupId: one group's id from list_groups (ends in @g.us), or empty for every saved group. replyText: empty to post nothing in the group."
+      "notes": "Choose one Group ID in WhatsApp event, or explicitly enable All Saved Groups. Clear replyText to post nothing."
     },
     {
       "parameters": {
@@ -112,7 +101,7 @@
             },
             {
               "id": "c9a20371-4262-48f2-ac7a-72fb07b8f153",
-              "leftValue": "={{ !$json.groupId || $json.data.message.group.id === $json.groupId }}",
+              "leftValue": "={{ $('WhatsApp event').params.filters?.groupId?.trim() ? $json.data.message.group?.id === $('WhatsApp event').params.filters.groupId.trim() : $('WhatsApp event').params.filters?.allGroups === true }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -328,7 +317,7 @@
     },
     {
       "parameters": {
-        "content": "## WhatsApp group message: tell the team and answer \"Received\"\nWhen someone posts in a group, the team gets the message in Slack or email and the group gets a short \"Received\" that quotes the message.\n\n**Set up**\n1. Import **WhatSync: safe send** first and publish it. Pick it in **Send group reply**.\n2. Pick your **WhatSync API** credential in **WhatsApp event**.\n3. Fill in **Settings**: alert URL, and the group id if you want one group only.\n4. Publish. The trigger adds the webhook in WhatSync for you.\n\nThe reply quotes the message because WhatSync refuses the same text to the same group twice within an hour.\nGuide: https://whatsync.app/docs/guides/group-message-alert",
+        "content": "## WhatsApp group message: tell the team and answer \"Received\"\nWhen someone posts in a group, the team gets the message in Slack or email and the group gets a short \"Received\" that quotes the message.\n\n**Set up**\n1. Import **WhatSync: safe send** first and publish it. Pick it in **Send group reply**.\n2. Pick your **WhatSync API** credential in **WhatsApp event**.\n3. Fill in **Settings**: alert URL. In **WhatsApp event**, select a Group ID or explicitly allow all saved groups.\n4. Publish. The trigger adds the webhook in WhatSync for you.\n\nThe reply quotes the message because WhatSync refuses the same text to the same group twice within an hour.\nGuide: https://whatsync.app/docs/guides/group-message-alert",
         "height": 290,
         "width": 600,
         "color": 4

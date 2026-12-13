@@ -1,2 +1,4 @@
 dist
 node_modules
+.DS_Store
+/examples/n8n-cloud-group-received-and-email-team.json

@@ -8,7 +8,7 @@ import type {
 	IWebhookFunctions,
 	JsonObject,
 } from 'n8n-workflow';
-import { NodeApiError } from 'n8n-workflow';
+import { NodeApiError, NodeOperationError } from 'n8n-workflow';
 
 type WhatSyncContext = IExecuteFunctions | IHookFunctions | ILoadOptionsFunctions | IWebhookFunctions;
 
@@ -22,7 +22,10 @@ export async function whatSyncApiRequest(
 	itemIndex?: number,
 ): Promise<IDataObject> {
 	const credentials = await this.getCredentials('whatSyncApi');
-	const baseUrl = String(credentials.baseUrl || 'https://whatsync.app').replace(/\/+$/, '');
+	const baseUrl = 'https://whatsync.app';
+	if (credentials.baseUrl && String(credentials.baseUrl).replace(/\/+$/, '') !== baseUrl) {
+		throw new NodeOperationError(this.getNode(), 'This credential uses a custom server. Create a WhatSync credential for https://whatsync.app.');
+	}
 	const response = await this.helpers.httpRequestWithAuthentication.call(this, 'whatSyncApi', {
 		method,
 		url: `${baseUrl}${path}`,
@@ -30,6 +33,7 @@ export async function whatSyncApiRequest(
 		...(body === undefined ? {} : { body }),
 		json: true,
 		returnFullResponse: true,
+		disableFollowRedirect: true,
 		ignoreHttpStatusErrors: true,
 	});
 	const status = Number(response.statusCode);

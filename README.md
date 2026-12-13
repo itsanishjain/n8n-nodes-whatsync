@@ -26,7 +26,7 @@ You need a WhatSync account on the **Max plan**. API keys and webhooks are part 
 2. Open **Dashboard > Developers** and choose **Create key**.
 3. Pick permissions. Read and Send are selected by default. Add **Manage groups** for group messages, **Manage templates** to list templates, and **Manage webhooks** for the WhatSync Trigger.
 4. Copy the key (it starts with `wsk_live_`). It is shown once.
-5. In n8n, create a **WhatSync API** credential and paste the key. Leave Base URL as `https://whatsync.app`.
+5. In n8n, create a **WhatSync API** credential and paste the key. Requests go only to `https://whatsync.app` and do not follow redirects.
 
 The credential test calls `GET /api/v1/me` and shows an error if the key is wrong, revoked, or the account is not on Max.
 
@@ -78,7 +78,14 @@ The **WhatSync Trigger** starts a workflow on:
 - **Message Status Changed**: a Business API message was delivered, read or failed
 - **Number Connected** and **Number Needs Reconnecting**
 
-Optional filters keep only personal or Business messages, only direct chats or groups, or one group.
+Filters run in n8n after delivery. Choose which chats can reach n8n in WhatSync under **What's saved**. With **Groups Only**, set a **Group ID** or deliberately enable **All Saved Groups**. A specific ID takes precedence.
+
+### Before upgrading or sharing
+
+- Workflows made with 0.1.2 keep working as before: a Groups Only trigger without a Group ID still passes every saved group. Triggers added from 0.1.3 on need a Group ID or **All Saved Groups**.
+- New triggers encrypt the webhook signing secret using the selected API key. Earlier plaintext state is encrypted on the next trigger check or use and the change takes effect when n8n saves the state. Previous backups are unchanged. Treat workflow backups as confidential and share only clean templates.
+- After replacing the API key in the credential, switch the workflow off and on again (or restart n8n). The trigger then replaces its own webhook in WhatSync with a fresh one.
+- Keep alert URLs private. Configured workflows and execution history may include those URLs, recipients and message text. Limit access to execution data and disable saving unnecessary runs.
 
 How it works:
 
@@ -130,7 +137,7 @@ The filter ignores messages from the linked WhatsApp account, empty messages, an
 
 WhatSync does not send the same text to the same group twice within an hour, so a bare "Received" posts once an hour. The group message alert below quotes each message in its reply, so every one is acknowledged.
 
-More workflows, each run end to end before it was published. Import **safe send** first and publish it, then pick it in the workflow that sends:
+Additional templates to test in your own environment. Import **safe send** first and publish it, then pick it in the workflow that sends:
 
 | Workflow | What it does |
 | --- | --- |

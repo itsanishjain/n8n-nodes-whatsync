@@ -15,6 +15,10 @@ export class WhatSyncApi implements ICredentialType {
 
 	documentationUrl = 'https://whatsync.app/docs/api/authentication';
 
+	restrictToSupportedNodes = true as const;
+
+	supportedNodes = ['n8n-nodes-whatsync.whatSync', 'n8n-nodes-whatsync.whatSyncTool', 'n8n-nodes-whatsync.whatSyncTrigger'];
+
 	properties: INodeProperties[] = [
 		{
 			displayName: 'API Key',
@@ -26,13 +30,6 @@ export class WhatSyncApi implements ICredentialType {
 			placeholder: 'wsk_live_...',
 			description:
 				'Create a key in the WhatSync dashboard under Developers. API keys are part of the Max plan.',
-		},
-		{
-			displayName: 'Base URL',
-			name: 'baseUrl',
-			type: 'string',
-			default: 'https://whatsync.app',
-			description: 'Leave as is unless WhatSync support gives you a different address',
 		},
 	];
 
@@ -47,7 +44,8 @@ export class WhatSyncApi implements ICredentialType {
 
 	test: ICredentialTestRequest = {
 		request: {
-			baseURL: '={{$credentials.baseUrl.replace(/\\/+$/, "")}}',
+			baseURL: 'https://whatsync.app',
+			disableFollowRedirect: true,
 			url: '/api/v1/me',
 			method: 'GET',
 		},

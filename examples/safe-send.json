@@ -95,12 +95,6 @@
         "assignments": {
           "assignments": [
             {
-              "id": "fd6d7546-de46-4a4c-a30f-03b89e5ef555",
-              "name": "whatsyncUrl",
-              "value": "https://whatsync.app",
-              "type": "string"
-            },
-            {
               "id": "82ecb6d5-dd59-4112-a20f-efaeead13e56",
               "name": "maxTries",
               "value": 5,
@@ -175,7 +169,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $json.whatsyncUrl }}/api/v1/tools/{{ $json.tool }}",
+        "url": "=https://whatsync.app/api/v1/tools/{{ $json.tool }}",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendHeaders": true,
@@ -196,6 +190,11 @@
             "response": {
               "fullResponse": true,
               "neverError": true
+            }
+          },
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
             }
           }
         }
@@ -321,7 +320,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $json.whatsyncUrl }}/api/v1/tools/{{ $json.intent_id ? \"get_send_status\" : \"get_operation\" }}",
+        "url": "=https://whatsync.app/api/v1/tools/{{ $json.intent_id ? \"get_send_status\" : \"get_operation\" }}",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
@@ -333,6 +332,11 @@
             "response": {
               "fullResponse": true,
               "neverError": true
+            }
+          },
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
             }
           }
         }

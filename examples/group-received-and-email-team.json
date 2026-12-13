@@ -13,14 +13,14 @@
       "parameters": {
         "width": 400,
         "height": 580,
-        "content": "## Reply \"Received\" and alert your team\n\nWhen someone posts a request in one WhatsApp group, this workflow:\n1. Replies **Received** in the same group within seconds.\n2. Emails your team who asked and what they wrote.\n\n### Set up\n1. In WhatSync, link your WhatsApp and turn on **group saving** for this group (Dashboard > What's saved).\n2. Create an API key (Dashboard > Developers) with **Read**, **Send**, **Manage groups** and **Manage webhooks**.\n3. Add it as a **WhatSync API** credential here.\n4. In the trigger, enter one Group ID from WhatSync > Group > Get Many. Do this before activating: an empty Group ID matches all saved groups.\n5. In **Email the team**, connect Gmail and set your team's addresses.\n6. Activate the workflow.\n\nMessages from the linked WhatsApp account, empty messages, and messages that say only \"Received\" are ignored. Other team members' messages still qualify. Every other text is treated as a request; edit the filter for your own rules.\n\nRequires a WhatSync plan with API keys and webhooks, plus a Gmail account. Personal WhatsApp API sending limits apply."
+        "content": "## Reply \"Received\" and alert your team\n\nWhen someone posts a request in one WhatsApp group, this workflow:\n1. Replies **Received** in the same group within seconds.\n2. Emails your team who asked and what they wrote.\n\n### Set up\n1. In WhatSync, link your WhatsApp and turn on **group saving** for this group (Dashboard > What's saved).\n2. Create an API key (Dashboard > Developers) with **Read**, **Send**, **Manage groups** and **Manage webhooks**.\n3. Add it as a **WhatSync API** credential here.\n4. In the trigger, enter one Group ID from WhatSync > Group > Get Many. This template sends nothing without one explicit Group ID.\n5. In **Email the team**, connect Gmail and set your team's addresses.\n6. Activate the workflow.\n\nMessages from the linked WhatsApp account, empty messages, and messages that say only \"Received\" are ignored. Other team members' messages still qualify. Every other text is treated as a request; edit the filter for your own rules.\n\nRequires a WhatSync plan with API keys and webhooks, plus a Gmail account. Personal WhatsApp API sending limits apply."
       }
     },
     {
       "id": "n1",
       "name": "WhatSync Trigger",
       "type": "n8n-nodes-whatsync.whatSyncTrigger",
-      "typeVersion": 1,
+      "typeVersion": 1.1,
       "position": [
         0,
         0
@@ -56,7 +56,7 @@
           "conditions": [
             {
               "id": "c1",
-              "leftValue": "={{ !$json.data.message.from_me && typeof $json.data.message.text === 'string' && !!$json.data.message.text.trim() && $json.data.message.text.trim().toLowerCase() !== 'received' }}",
+              "leftValue": "={{ !!$('WhatSync Trigger').params.filters?.groupId?.trim() && $json.data.message.group?.id === $('WhatSync Trigger').params.filters.groupId.trim() && !$json.data.message.from_me && typeof $json.data.message.text === 'string' && !!$json.data.message.text.trim() && $json.data.message.text.trim().toLowerCase() !== 'received' }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",

@@ -10,11 +10,11 @@ async function listChats(page, parameters = {}) {
 		getExecutionId: () => 'offline-test',
 		getNode: () => ({ id: 'test', name: 'WhatSync', type: 'n8n-nodes-whatsync.whatSync', typeVersion: 1, position: [0, 0] }),
 		getNodeParameter: (name, _index, fallback) => ({ resource: 'chat', operation: 'getAll', returnAll: true, ...parameters })[name] ?? fallback,
-		getCredentials: async () => ({ baseUrl: 'https://example.com' }),
+		getCredentials: async () => ({ baseUrl: 'https://whatsync.app' }),
 		continueOnFail: () => false,
 		helpers: {
 			httpRequestWithAuthentication: async (_credential, request) => {
-				assert.equal(request.url, 'https://example.com/api/v1/tools/list_conversations');
+				assert.equal(request.url, 'https://whatsync.app/api/v1/tools/list_conversations');
 				requests++;
 				return { statusCode: 200, body: page(request.body, requests) };
 			},
@@ -57,8 +57,13 @@ test('short pages continue up to the requested result limit', async () => {
 test('template filter accepts incoming text and excludes self, empty, and acknowledgement messages', () => {
 	const node = workflow.nodes.find(node => node.name === 'Only real requests');
 	const expression = node.parameters.conditions.conditions[0].leftValue;
-	const filter = new Function('$json', `return (${expression.slice(3, -2)});`);
-	const accepts = message => filter({ data: { message } });
+	const filter = new Function('$json', '$', `return (${expression.slice(3, -2)});`);
+	const accepts = (message, groupId = 'chosen@g.us') => filter(
+		{ data: { message: { group: { id: 'chosen@g.us' }, ...message } } },
+		() => ({ params: { filters: { groupId } } }),
+	);
+	assert.equal(accepts({ text: 'Private' }, ''), false);
+	assert.equal(accepts({ text: 'Private' }, 'other@g.us'), false);
 	assert.equal(accepts({ from_me: false, text: 'Please help with this order' }), true);
 	assert.equal(accepts({ from_me: true, text: 'Please help with this order' }), false);
 	assert.equal(accepts({ from_me: false, text: '' }), false);

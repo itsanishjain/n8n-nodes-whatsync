@@ -12,7 +12,7 @@
       },
       "name": "WhatsApp event",
       "type": "n8n-nodes-whatsync.whatSyncTrigger",
-      "typeVersion": 1,
+      "typeVersion": 1.1,
       "position": [
         220,
         0
@@ -169,12 +169,6 @@
         "assignments": {
           "assignments": [
             {
-              "id": "fd6d7546-de46-4a4c-a30f-03b89e5ef555",
-              "name": "whatsyncUrl",
-              "value": "https://whatsync.app",
-              "type": "string"
-            },
-            {
               "id": "320651c8-09dd-4735-a7ab-d7d4d18592bd",
               "name": "businessName",
               "value": "Casa Luna",
@@ -245,14 +239,19 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $('Settings').first().json.whatsyncUrl }}/api/v1/tools/get_conversation",
+        "url": "https://whatsync.app/api/v1/tools/get_conversation",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ conversationId: $('Message').first().json.conversation_id, limit: 8 }) }}",
         "options": {
-          "timeout": 30000
+          "timeout": 30000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
         }
       },
       "name": "Recent messages",
